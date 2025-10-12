@@ -77,6 +77,10 @@ BONUS : Mettre en oeuvre des critères sur le choix du mot de passe assurant la 
 
 Dans src/Form/UserType.php mise en place des Assert
 
+Le mot de passe est obligatoire.
+
+Il doit contenir au moins 8 caractères + au moins une lettre majuscule + au moins une lettre minuscule + au moins un chiffre + au moins un caractère spécial 
+
 <img width="602" height="442" alt="image" src="https://github.com/user-attachments/assets/efcc0c75-e1c5-434b-998a-4012ad86055b" />
 
 
