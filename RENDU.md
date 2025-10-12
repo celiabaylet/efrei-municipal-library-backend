@@ -10,30 +10,36 @@ la présence du cookie (mode d’affichage « clair » ou «sombre »).
 <img width="1247" height="411" alt="image" src="https://github.com/user-attachments/assets/f5ec7412-dc2d-4a8c-bffc-f6906e0b1c7d" />
 
 ## Protection CSRF
-- *Screenshot*
+la protection contre les attaques CSRF.
+Modification du config/packages/framework.yaml
+<img width="368" height="97" alt="image" src="https://github.com/user-attachments/assets/deab7c8a-c3cc-4cfd-85ce-7b4f55aef586" />
+
 ## Vulnérabilités des dépendances
-À compléter
+explication sur la solution trouvée pour tester les vulnérabilités potentielles des dépendances :
+commande : composer audit
+Résultat : liste d’avertissements / CVE avec la version vulnérable et recommandations 
+<img width="1066" height="321" alt="image" src="https://github.com/user-attachments/assets/73f9e271-cc45-4afe-8d89-9e9688684357" />
+
 ## Difficultés rencontrées et solutions
 À compléter
 ## Bilan des acquis
-- À compléter
-- À compléter
-- À compléter
-- Etc.
+bilan des acquis, du point de vue du framework Symfony :
+  Architecture MVC
+  Modele de données et ORM (configuration de la Bdd, propriétés, accesseurs modifieurs)
+  Manipulation des données CRUD
+  Templates (twig)
+  Gestion des formulaires
+  Authentification et autorisations
+
+bilan des acquis, du point de vue de la sécurité des applications Web :
+  validation de l’intégralité des entrées
+  Authentification et autorisations
+  stratégie de sécurité du contenu (CSP)
+  personnalisation des pages d'erreurs pour les codes de statut de réponse HTTP (401 : Utilisateur non authentifié / 403 : Accès refusé / 404 : Ressource non trouvée / 405 : Méthode non autorisée.
+  Mise en place d'un cookie simulant la sauvegarde du choix d’un mode d’affichage (clair/sombre)
+  mécanisme de protection contre les attaques CSRF
+  trouver une solution permettant de tester les vulnérabilités potentielles
+
 ## Remarques complémentaires
 À compléter, si besoin.
 
-
-9. Compléter le modèle de fichier RENDU.md avec les éléments suivants :
-○ Un screenshot de la mise en oeuvre du maintien d’une authentification inférieure
-à 48h.
-○ Un screenshot illustrant la présence du cookie (mode d’affichage « clair » ou «
-sombre »).
-○ Un screenshot illustrant la protection contre les attaques CSRF.
-○ Une explication sur la solution trouvée pour tester les vulnérabilités potentielles
-des dépendances.
-○ Les difficultés rencontrées et solutions adoptées.
-○ Un bilan des acquis, du point de vue de la sécurité des applications Web ainsi
-que du framework Symfony.
-10. BONUS : Mettre en oeuvre des critères sur le choix du mot de passe assurant la
-robustesse de ce dernier.
