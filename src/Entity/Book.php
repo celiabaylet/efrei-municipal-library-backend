@@ -7,6 +7,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: BookRepository::class)]
 class Book
@@ -17,18 +18,34 @@ class Book
     private ?int $id = null;
 
     #[ORM\Column(length: 13)]
+    #[Assert\NotNull(message: "L'ISBN est obligatoire.")]
+    #[Assert\Regex(
+        pattern: "/^\d{13}$/",
+        message: "L'ISBN doit contenir exactement 13 chiffres."
+    )]
     private ?string $isbn = null;
 
     #[ORM\Column(length: 50)]
+    #[Assert\NotNull(message: "Le titre est obligatoire.")]
+    #[Assert\Length(
+        min : 2,
+        max: 50,
+        minMessage: "Le titre doit contenir au moins {{ limit }} caractères.",
+        maxMessage: "Le titre ne peut pas dépasser {{ limit }} caractères."
+    )]
     private ?string $title = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Assert\NotBlank(message: "Le résumé est obligatoire.")]
     private ?string $summary = null;
 
     #[ORM\Column]
+    #[Assert\NotBlank(message: "L'année de publication est obligatoire.")]
+    #[Assert\Positive(message: "L'année de publication doit être un nombre positif.")]
     private ?int $publicationYear = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[Assert\LessThan("today", message: "La date d'édition doit être dans le passé.")]
     private ?\DateTimeInterface $issueDate = null;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]

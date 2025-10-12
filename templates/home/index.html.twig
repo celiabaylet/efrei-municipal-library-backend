@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+    <div style="text-align:center; margin-top:50px;">
+        <h1>Bienvenue sur votre application 📚</h1>
+        <p>Connectez-vous ou créez un compte pour accéder à la plateforme.</p>
+
+        <p>Mode actuel : {{ darkMode == 'true' ? 'Sombre' : 'Clair' }}</p>
+
+        <a href="{{ path('toggle_dark_mode', {'value': 'true'}) }}" class="btn btn-danger" style="margin-right: 10px;">
+            Activer le mode sombre
+        </a>
+        <br>
+        <a href="{{ path('toggle_dark_mode', {'value': 'false'}) }}" class="btn btn-warning">
+            Activer le mode clair
+        </a>
+
+        <br><br>
+        <div style="margin-top: 30px;">
+            <a href="{{ path('app_login') }}" class="btn btn-primary" style="margin-right: 10px;">
+                Se connecter
+            </a>
+            <br>
+            <a href="{{ path('app_register') }}" class="btn btn-success">
+                Créer un compte
+            </a>
+        </div>
+    </div>
+
+
+{% endblock %}

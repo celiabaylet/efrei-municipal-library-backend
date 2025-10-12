@@ -1,0 +1,22 @@
+{# templates/admin/index.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin controller index{% endblock %}
+
+{% block body %}
+    <div style="text-align: center; margin-top: 50px;">
+
+        {# Titre #}
+        <h1 style="margin-top: 20px;">Admin controller index</h1>
+
+        {# Message indiquant le rôle #}
+        {% if is_granted('ROLE_SUPER_ADMIN') %}
+            <p>You are connected as <strong style="color: deeppink;">SUPER ADMIN</strong>.</p>
+        {% elseif is_granted('ROLE_ADMIN') %}
+            <p>You are connected as <strong style="color: deeppink;">ADMIN</strong>.</p>
+        {% else %}
+            <p style="color: red;"><strong>Erreur :</strong> Vous n'avez pas les droits pour accéder à cette page.</p>
+        {% endif %}
+    </div>
+{% endblock %}
