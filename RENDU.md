@@ -1,8 +1,14 @@
 # Sécurisation de l’application *« Bibliothèque »*
 ## Authentification 48h
-- *Screenshot*
+mise en oeuvre du maintien d’une authentification inférieure à 48h.
+Modification du config/packages/framework.yaml
+<img width="801" height="285" alt="image" src="https://github.com/user-attachments/assets/1994d6e7-4502-467f-be6f-960e36f6a1c9" />
+
 ## *Cookie* du mode affichage
-- *Screenshot*
+la présence du cookie (mode d’affichage « clair » ou «sombre »).
+<img width="1243" height="402" alt="image" src="https://github.com/user-attachments/assets/9d0c5917-05d2-4198-9057-60b1e1467f7f" />
+<img width="1247" height="411" alt="image" src="https://github.com/user-attachments/assets/f5ec7412-dc2d-4a8c-bffc-f6906e0b1c7d" />
+
 ## Protection CSRF
 - *Screenshot*
 ## Vulnérabilités des dépendances
