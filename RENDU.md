@@ -24,21 +24,21 @@ Résultat : liste d’avertissements / CVE avec la version vulnérable et recomm
 À compléter
 ## Bilan des acquis
 bilan des acquis, du point de vue du framework Symfony :
-  Architecture MVC
-  Modele de données et ORM (configuration de la Bdd, propriétés, accesseurs modifieurs)
-  Manipulation des données CRUD
-  Templates (twig)
-  Gestion des formulaires
-  Authentification et autorisations
+  -Architecture MVC
+  -Modele de données et ORM (configuration de la Bdd, propriétés, accesseurs modifieurs)
+  -Manipulation des données CRUD
+  -Templates (twig)
+  -Gestion des formulaires
+  -Authentification et autorisations
 
 bilan des acquis, du point de vue de la sécurité des applications Web :
-  validation de l’intégralité des entrées
-  Authentification et autorisations
-  stratégie de sécurité du contenu (CSP)
-  personnalisation des pages d'erreurs pour les codes de statut de réponse HTTP (401 : Utilisateur non authentifié / 403 : Accès refusé / 404 : Ressource non trouvée / 405 : Méthode non autorisée.
-  Mise en place d'un cookie simulant la sauvegarde du choix d’un mode d’affichage (clair/sombre)
-  mécanisme de protection contre les attaques CSRF
-  trouver une solution permettant de tester les vulnérabilités potentielles
+  -validation de l’intégralité des entrées
+  -Authentification et autorisations
+  -stratégie de sécurité du contenu (CSP)
+  -personnalisation des pages d'erreurs pour les codes de statut de réponse HTTP (401 : Utilisateur non authentifié / 403 : Accès refusé / 404 : Ressource non trouvée / 405 : Méthode non autorisée.
+  -Mise en place d'un cookie simulant la sauvegarde du choix d’un mode d’affichage (clair/sombre)
+  -mécanisme de protection contre les attaques CSRF
+  -trouver une solution permettant de tester les vulnérabilités potentielles
 
 ## Remarques complémentaires
 À compléter, si besoin.
