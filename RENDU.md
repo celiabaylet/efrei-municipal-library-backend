@@ -69,7 +69,16 @@ Bilan des acquis, du point de vue de la sécurité des applications Web :
   
   -Trouver une solution permettant de tester les vulnérabilités potentielles
 
+  -Critères sur le choix du mot de passe assurant la robustesse de ce dernier
+
 ## Remarques complémentaires
 
-À compléter, si besoin.
+BONUS : Mettre en oeuvre des critères sur le choix du mot de passe assurant la robustesse de ce dernier :
+
+Dans src/Form/UserType.php mise en place des Assert
+
+<img width="602" height="442" alt="image" src="https://github.com/user-attachments/assets/efcc0c75-e1c5-434b-998a-4012ad86055b" />
+
+
+
 
