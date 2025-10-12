@@ -1,45 +1,75 @@
 # Sécurisation de l’application *« Bibliothèque »*
 ## Authentification 48h
-mise en oeuvre du maintien d’une authentification inférieure à 48h.
+
+Mise en oeuvre du maintien d’une authentification inférieure à 48h.
+
 Modification du config/packages/framework.yaml
+
 <img width="801" height="285" alt="image" src="https://github.com/user-attachments/assets/1994d6e7-4502-467f-be6f-960e36f6a1c9" />
 
 ## *Cookie* du mode affichage
-la présence du cookie (mode d’affichage « clair » ou «sombre »).
+
+La présence du cookie (mode d’affichage « clair » ou «sombre »).
+
 <img width="1243" height="402" alt="image" src="https://github.com/user-attachments/assets/9d0c5917-05d2-4198-9057-60b1e1467f7f" />
+
 <img width="1247" height="411" alt="image" src="https://github.com/user-attachments/assets/f5ec7412-dc2d-4a8c-bffc-f6906e0b1c7d" />
 
 ## Protection CSRF
-la protection contre les attaques CSRF.
+
+La protection contre les attaques CSRF.
+
 Modification du config/packages/framework.yaml
+
 <img width="368" height="97" alt="image" src="https://github.com/user-attachments/assets/deab7c8a-c3cc-4cfd-85ce-7b4f55aef586" />
 
 ## Vulnérabilités des dépendances
-explication sur la solution trouvée pour tester les vulnérabilités potentielles des dépendances :
-commande : composer audit
+
+Explication sur la solution trouvée pour tester les vulnérabilités potentielles des dépendances :
+
+Commande : composer audit
+
 Résultat : liste d’avertissements / CVE avec la version vulnérable et recommandations 
+
 <img width="1066" height="321" alt="image" src="https://github.com/user-attachments/assets/73f9e271-cc45-4afe-8d89-9e9688684357" />
 
 ## Difficultés rencontrées et solutions
+
 À compléter
+
 ## Bilan des acquis
-bilan des acquis, du point de vue du framework Symfony :
+
+Bilan des acquis, du point de vue du framework Symfony :
+
   -Architecture MVC
-  -Modele de données et ORM (configuration de la Bdd, propriétés, accesseurs modifieurs)
+  
+  -Modèle de données et ORM (configuration de la Bdd, propriétés, accesseurs modifieurs)
+  
   -Manipulation des données CRUD
+  
   -Templates (twig)
+  
   -Gestion des formulaires
+  
   -Authentification et autorisations
 
-bilan des acquis, du point de vue de la sécurité des applications Web :
-  -validation de l’intégralité des entrées
+Bilan des acquis, du point de vue de la sécurité des applications Web :
+
+  -Validation de l’intégralité des entrées
+  
   -Authentification et autorisations
-  -stratégie de sécurité du contenu (CSP)
-  -personnalisation des pages d'erreurs pour les codes de statut de réponse HTTP (401 : Utilisateur non authentifié / 403 : Accès refusé / 404 : Ressource non trouvée / 405 : Méthode non autorisée.
+  
+  -Stratégie de sécurité du contenu (CSP)
+  
+  -Personnalisation des pages d'erreurs pour les codes de statut de réponse HTTP (401 : Utilisateur non authentifié / 403 : Accès refusé / 404 : Ressource non trouvée / 405 : Méthode non autorisée.
+  
   -Mise en place d'un cookie simulant la sauvegarde du choix d’un mode d’affichage (clair/sombre)
-  -mécanisme de protection contre les attaques CSRF
-  -trouver une solution permettant de tester les vulnérabilités potentielles
+  
+  -Mécanisme de protection contre les attaques CSRF
+  
+  -Trouver une solution permettant de tester les vulnérabilités potentielles
 
 ## Remarques complémentaires
+
 À compléter, si besoin.
 
