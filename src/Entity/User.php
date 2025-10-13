@@ -95,6 +95,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     )]
     private ?\DateTimeInterface $birthDate = null;
 
+
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     private ?\DateTimeInterface $createdAt = null;
 

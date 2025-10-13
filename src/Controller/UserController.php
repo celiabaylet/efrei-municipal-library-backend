@@ -31,9 +31,14 @@ class UserController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
 
+            // Définition automatique des champs créés et modifiés
+            $now = new \DateTimeImmutable();
+            $user->setCreatedAt($now);
+            $user->setUpdatedAt($now);
+
+            // Définit le rôle par défaut
             $user->setRoles(['ROLE_USER']);
-            $user->setCreatedAt(new \DateTimeImmutable());
-            $user->setUpdatedAt(new \DateTimeImmutable());
+
 
             $entityManager->persist($user);
             $entityManager->flush();
@@ -62,6 +67,9 @@ class UserController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            // Met à jour automatiquement la date de modification
+            $user->setUpdatedAt(new \DateTimeImmutable());
+
             $entityManager->flush();
 
             return $this->redirectToRoute('app_user_index', [], Response::HTTP_SEE_OTHER);
