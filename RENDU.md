@@ -35,7 +35,10 @@ Résultat : liste d’avertissements / CVE avec la version vulnérable et recomm
 
 ## Difficultés rencontrées et solutions
 
-À compléter
+Pour la mise en œuvre de la validation de l’intégralité des entrées sur les entités, j’avais les messages d’erreur JavaScript et non ceux créés sur les entités.
+
+<img width="681" height="252" alt="image" src="https://github.com/user-attachments/assets/089249d4-b726-4140-94bb-ba53363ef32f" />
+
 
 ## Bilan des acquis
 
