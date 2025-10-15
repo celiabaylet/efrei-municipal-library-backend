@@ -37,32 +37,47 @@ class SecurityController extends AbstractController
     }
 
     #[Route('/register', name: 'app_register', methods: ['GET', 'POST'])]
-    public function registration(Request $request, EntityManagerInterface $entityManager, UserPasswordHasherInterface $passwordHasher): Response
+    public function registration(
+        Request                     $request,
+        EntityManagerInterface      $entityManager,
+        UserPasswordHasherInterface $passwordHasher
+    ): Response
     {
         $user = new User();
         $form = $this->createForm(UserType::class, $user);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            // On hash le mot de passe avant sauvegarde
-            $hashedPassword = $passwordHasher->hashPassword(
-                $user,
-                $user->getPassword()
-            );
-            $user->setPassword($hashedPassword);
+            dump($form->isValid());
+            dump($form->getErrors(true, false));
 
-            // On force le rôle par défaut
+
+            // Récupération du mot de passe non mappé
+            $plainPassword = $form->get('password')->getData();
+
+            // Vérifie que le mot de passe est bien renseigné
+            if ($plainPassword) {
+                $hashedPassword = $passwordHasher->hashPassword($user, $plainPassword);
+                $user->setPassword($hashedPassword);
+            } else {
+                // si tu veux, tu peux ajouter un message d’erreur ici
+                $this->addFlash('error', 'Veuillez saisir un mot de passe valide.');
+                return $this->redirectToRoute('app_register');
+            }
+
+            // Ajout des métadonnées
+            $now = new \DateTimeImmutable();
+            $user->setCreatedAt($now);
+            $user->setUpdatedAt($now);
             $user->setRoles(['ROLE_USER']);
 
+            // Enregistrement
             $entityManager->persist($user);
             $entityManager->flush();
 
-            // Message
             $this->addFlash('success', 'Compte créé avec succès ! Vous pouvez maintenant vous connecter.');
 
-            // Redirection vers la page de connexion
             return $this->redirectToRoute('app_login');
-
         }
 
         return $this->render('security/register.html.twig', [
